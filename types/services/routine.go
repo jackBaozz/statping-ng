@@ -604,7 +604,7 @@ func CheckHttp(s *Service, record bool) (*Service, error) {
 		}
 		if !match {
 			if record {
-				RecordFailure(s, fmt.Sprintf("HTTP Response Body did not match '%v'", s.Expected), "regex")
+				RecordFailure(s, fmt.Sprintf("HTTP Response Body did not match '%v'", s.Expected.Get()), "regex")
 			}
 			return s, err
 		}

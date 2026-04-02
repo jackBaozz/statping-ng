@@ -43,3 +43,8 @@ type NullString struct {
 type NullFloat64 struct {
 	sql.NullFloat64
 }
+
+// String returns the string value of the NullString
+func (s NullString) Get() string {
+	return s.NullString.String
+}
